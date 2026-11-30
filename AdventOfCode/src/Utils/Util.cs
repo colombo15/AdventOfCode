@@ -150,9 +150,9 @@ public static class Util
         {
             response.EnsureSuccessStatusCode();
         }
-        catch(HttpRequestException ex)
+        catch (HttpRequestException)
         {
-            Console.WriteLine($"Something went wront when trying to get the input from {url}.");
+            Console.WriteLine($"Something went wrong when trying to get the input from {url}.");
             Console.WriteLine("Maybe the puzzle has not been released yet.");
             return false;
         }

@@ -41,15 +41,15 @@ public class Solution : ISolution
             {
                 if (_unchecked.Contains(coord))
                 {
-                    var result = FloodFill(coord);
+                    var (stat, areas, borders) = FloodFill(coord);
 
                     if (!part2)
                     {
-                        _fieldStats.Add(result.stat);
+                        _fieldStats.Add(stat);
                     }
                     else
                     {
-                        _fieldStats.Add((result.stat.area, GetSides(_grid[coord], result.areas, result.borders)));
+                        _fieldStats.Add((stat.area, GetSides(_grid[coord], areas, borders)));
                     }
                 }
             }
@@ -145,12 +145,12 @@ public class Solution : ISolution
 
                 void RemoveTouch(((int x, int y) coord, Direction dir) t)
                 {
-                    var coord = t.coord;
+                    var (x, y) = t.coord;
                     touch.Remove(t);
-                    var north = ((coord.x, coord.y + 1), t.dir);
-                    var east = ((coord.x + 1, coord.y), t.dir);
-                    var south = ((coord.x, coord.y - 1), t.dir);
-                    var west = ((coord.x - 1, coord.y), t.dir);
+                    var north = ((x, y + 1), t.dir);
+                    var east = ((x + 1, y), t.dir);
+                    var south = ((x, y - 1), t.dir);
+                    var west = ((x - 1, y), t.dir);
 
                     if (touch.Contains(north))
                     {
@@ -213,71 +213,6 @@ public class Solution : ISolution
                     }
                 }
             }
-
-            
-
-            (int x, int y) BackCoord(Direction direction, (int x, int y) coord) => direction switch
-            {
-                Direction.North => (coord.x, coord.y - 1),
-                Direction.East => (coord.x - 1, coord.y),
-                Direction.South => (coord.x, coord.y + 1),
-                Direction.West => (coord.x + 1, coord.y),
-                _ => throw new NotImplementedException(),
-            };
-
-            Direction BackDirection(Direction direction) => direction switch
-            {
-                Direction.North => Direction.South,
-                Direction.East => Direction.West,
-                Direction.South => Direction.North,
-                Direction.West => Direction.East,
-                _ => throw new NotImplementedException(),
-            };
-
-            (int x, int y) OppTurnCoord(Direction direction, (int x, int y) coord) => direction switch
-            {
-                Direction.North => (coord.x - 1, coord.y),
-                Direction.East => (coord.x, coord.y + 1),
-                Direction.South => (coord.x + 1, coord.y),
-                Direction.West => (coord.x, coord.y - 1),
-                _ => throw new NotImplementedException(),
-            };
-
-            Direction OppTurnDirection(Direction direction) => direction switch
-            {
-                Direction.North => Direction.West,
-                Direction.East => Direction.North,
-                Direction.South => Direction.East,
-                Direction.West => Direction.South,
-                _ => throw new NotImplementedException(),
-            };
-
-            (int x, int y) NextCoord(Direction direction, (int x, int y) coord) => direction switch
-            {
-                Direction.North => (coord.x, coord.y + 1),
-                Direction.East => (coord.x + 1, coord.y),
-                Direction.South => (coord.x, coord.y - 1),
-                Direction.West => (coord.x - 1, coord.y),
-                _ => throw new NotImplementedException(),
-            };
-
-            (int x, int y) NextTurnCoord(Direction direction, (int x, int y) coord) => direction switch
-            {
-                Direction.North => (coord.x + 1, coord.y),
-                Direction.East => (coord.x, coord.y - 1),
-                Direction.South => (coord.x - 1, coord.y),
-                Direction.West => (coord.x, coord.y + 1),
-                _ => throw new NotImplementedException(),
-            };
-
-            Direction NextTurnDirection(Direction direction) => direction switch
-            {
-                Direction.North => Direction.East,
-                Direction.East => Direction.South,
-                Direction.South => Direction.West,
-                Direction.West => Direction.North,
-                _ => throw new NotImplementedException(),
-            };
         }
     }
 
