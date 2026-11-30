@@ -2,46 +2,54 @@ namespace AdventOfCode._2024.Day01;
 
 public class Solution : ISolution
 {
-	public void Puzzle1(string[] input)
-	{
-		var l1 = new int[input.Length];
-		var l2 = new int[input.Length];
-		for(var i = 0; i < input.Length; i++)
-		{
-			var split = input[i].Split("   ").Select(int.Parse);
-			l1[i] = split.First();
-			l2[i] = split.Last();
-		}
-		Array.Sort(l1);
-		Array.Sort(l2);
-		var total = l1.Zip(l2).Aggregate(0, (total, tuple) => total + Math.Abs(tuple.First - tuple.Second));
-		Console.WriteLine(total);
-	}
-
-	public void Puzzle2(string[] input)
-	{
-        var total = 0;
-        var l1 = new int[input.Length];
-        var l2 = new Dictionary<int, int>();
+    public void Puzzle1(string[] input)
+    {
+        var result = 0;
+        var list1 = new int[input.Length];
+        var list2 = new int[input.Length];
 
         for (var i = 0; i < input.Length; i++)
         {
-            var split = input[i].Split("   ").Select(int.Parse).ToArray();
-            l1[i] = split[0];
-			if (!l2.TryAdd(split[1], 1))
-			{
-				l2[split[1]]++;
-            }
+            var span = input[i].AsSpan();
+            list1[i] = int.Parse(span[..5]);
+            list2[i] = int.Parse(span.Slice(8, 5));
         }
 
-        for (var i = 0; i < l1.Length; i++)
+        Array.Sort(list1);
+        Array.Sort(list2);
+
+        for (var i = 0; i < list1.Length; i++)
         {
-			if (l2.TryGetValue(l1[i], out var val))
-			{
-                total += l1[i] * val;
+            result += Math.Abs(list1[i] - list2[i]);
+        }
+
+        Console.WriteLine(result);
+    }
+
+    public void Puzzle2(string[] input)
+    {
+        var result = 0;
+        var list1 = new int[input.Length];
+        var list2 = new Dictionary<int, int>();
+
+        for (var i = 0; i < input.Length; i++)
+        {
+            var span = input[i].AsSpan();
+            list1[i] = int.Parse(span[..5]);
+            var val = int.Parse(span.Slice(8, 5));
+            if (!list2.TryAdd(val, 1))
+            {
+                list2[val]++;
             }
         }
 
-        Console.WriteLine(total);
+        for (var i = 0; i < list1.Length; i++)
+        {
+            if (list2.TryGetValue(list1[i], out int value))
+            {
+                result += list1[i] * value;
+            }
+        }
+        Console.WriteLine(result);
     }
 }

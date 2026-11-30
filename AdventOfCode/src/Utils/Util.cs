@@ -142,11 +142,20 @@ public static class Util
 
         cookieContainer.Add(baseAddress, new Cookie("session", authToken));
 
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(
-            $"Mozilla/5.0 (+via https://github.com/colombo15/AdventOfCode/ by {email})");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (+via https://github.com/colombo15/AdventOfCode/ by {email})");
 
-        var response = await client.GetAsync($"{year}/day/{day}/input");
-        response.EnsureSuccessStatusCode();
+        var url = $"{year}/day/{day}/input";
+        var response = await client.GetAsync(url);
+        try
+        {
+            response.EnsureSuccessStatusCode();
+        }
+        catch(HttpRequestException ex)
+        {
+            Console.WriteLine($"Something went wront when trying to get the input from {url}.");
+            Console.WriteLine("Maybe the puzzle has not been released yet.");
+            return false;
+        }
 
         var input = await response.Content.ReadAsStringAsync();
         input = input.TrimEnd('\n');
@@ -156,10 +165,27 @@ public static class Util
 
         return true;
     }
+
+    public static (int year, int day) GetMostRecentPuzzle()
+    {
+        (int year, int day) result;
+        var currentDay = DateTime.Now;
+        if (currentDay.Month == 12)
+        {
+            result.year = currentDay.Year;
+            result.day = currentDay.Day > 25 ? 25 : currentDay.Day;
+        }
+        else
+        {
+            result.year = currentDay.Year - 1;
+            result.day = 25;
+        }
+        return result;
+    }
 }
 
 public enum Mode
 {
-    Current,
-    Specific
+    MostRecentPuzzle,
+    SpecificPuzzle
 }

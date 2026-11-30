@@ -7,11 +7,25 @@
  * Executing this will create the input file from AoC, it will also generate the Solution cs file.
  */
 
+
 // Change the execution mode to handle different scenarios
-const Mode mode = Mode.Current;
 
-// When mode is set to Mode.Specific, these values will be used
-var year = 2023;
-var day = 17;
+// const Mode mode = Mode.MostRecentPuzzle;
+const Mode mode = Mode.SpecificPuzzle;
 
-await PuzzleRunner.Run(mode, year, day);
+
+
+// When mode is set to Mode.SpecificPuzzle, these values will be used
+#pragma warning disable IDE0059 // Unnecessary assignment of a value
+var year = 2025;
+var day = 9;
+#pragma warning restore IDE0059 // Unnecessary assignment of a value
+
+if (mode == Mode.MostRecentPuzzle)
+{
+    #pragma warning disable CS0162 // Unreachable code detected
+    (year, day) = Util.GetMostRecentPuzzle();
+    #pragma warning restore CS0162 // Unreachable code detected
+}
+
+await PuzzleRunner.Run(year, day);
