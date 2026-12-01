@@ -18,10 +18,10 @@ public class Solution : ISolution
 	{
         var result = input
             .Select(int.Parse)
-             .CountBy(x => x)
-             .OrderBy(x => x.Value)
-             .Take(3)
-             .Aggregate(1, (acc, x) => acc *= x.Key);
+            .CountBy(x => x)
+            .OrderBy(x => x.Value)
+            .Take(3)
+            .Aggregate(1, (acc, x) => acc *= x.Key);
 
         Console.WriteLine(result);
     }
