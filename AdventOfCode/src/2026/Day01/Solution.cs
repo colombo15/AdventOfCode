@@ -4,24 +4,34 @@ public class Solution : ISolution
 {
 	public void Puzzle1(string[] input)
 	{
-		var result = input
-            .Select(int.Parse)
-			.CountBy(x => x)
-            .OrderByDescending(x => x.Value)
-            .Take(3)
-            .Aggregate(1, (acc, x) => acc *= x.Key);
+		var crates = new Dictionary<string, int>();
+		foreach (var line in input)
+		{
+			crates.TryAdd(line, 0);
+			crates[line]++;
+		}
 
-		Console.WriteLine(result);
+		var result = crates
+			.OrderByDescending(x => x.Value)
+			.Take(3)
+			.Aggregate(1, (acc, x) => acc *= int.Parse(x.Key));
+
+        Console.WriteLine(result);
 	}
 
 	public void Puzzle2(string[] input)
 	{
-        var result = input
-            .Select(int.Parse)
-            .CountBy(x => x)
+        var crates = new Dictionary<string, int>();
+        foreach (var line in input)
+        {
+            crates.TryAdd(line, 0);
+            crates[line]++;
+        }
+
+        var result = crates
             .OrderBy(x => x.Value)
             .Take(3)
-            .Aggregate(1, (acc, x) => acc *= x.Key);
+            .Aggregate(1, (acc, x) => acc *= int.Parse(x.Key));
 
         Console.WriteLine(result);
     }
