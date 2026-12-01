@@ -11,10 +11,13 @@ public class Solution : ISolution
 			crates.TryAdd(id, 0);
 			crates[id]++;
 		}
-		var crateArr = crates.ToArray();
-		var comparer = Comparer<KeyValuePair<int, int>>.Create((x, y) => y.Value.CompareTo(x.Value));
-        Array.Sort(crateArr, comparer);
-		Console.WriteLine(crateArr[0].Key * crateArr[1].Key * crateArr[2].Key);
+
+		var result = crates
+			.OrderByDescending(x => x.Value)
+			.Take(3)
+			.Aggregate(1, (acc, x) => acc *= x.Key);
+
+		Console.WriteLine(result);
 	}
 
 	public void Puzzle2(string[] input)
@@ -26,9 +29,12 @@ public class Solution : ISolution
             crates.TryAdd(id, 0);
             crates[id]++;
         }
-        var crateArr = crates.ToArray();
-        var comparer = Comparer<KeyValuePair<int, int>>.Create((x, y) => x.Value.CompareTo(y.Value));
-        Array.Sort(crateArr, comparer);
-        Console.WriteLine(crateArr[0].Key * crateArr[1].Key * crateArr[2].Key);
+
+        var result = crates
+            .OrderBy(x => x.Value)
+            .Take(3)
+            .Aggregate(1, (acc, x) => acc *= x.Key);
+
+        Console.WriteLine(result);
     }
 }
