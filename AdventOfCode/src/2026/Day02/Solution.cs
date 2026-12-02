@@ -10,7 +10,7 @@ public class Solution : ISolution
 
 	public void Puzzle2(string[] input)
 	{
-		var available = new Dictionary<int, int>
+		var letterCount = new Dictionary<int, int>
         {
             { 'r', 0 },
             { 'o', 0 },
@@ -21,22 +21,17 @@ public class Solution : ISolution
         };
 		foreach (var c in input[0])
 		{
-			available[c]++;
+			letterCount[c]++;
 		}
 
-        var newProgram = new char[input[0].Length];
-        for (var i = 0; i < input[0].Length; i++)
-		{
-            var target = 0;
-            while (available[ToChar(target)] == 0)
-            {
-                target = target == 0 ? 5 : target - 1;
-            }
-            newProgram[i] = ToChar(target);
-            available[newProgram[i]]--;
-        }
+        var result = 25;
+        result += letterCount['r'] * 6;
+        result += (letterCount['v'] - 1) * 6;
+        result += (letterCount['b'] - 1) * 6;
+        result += (letterCount['g'] - 1) * 6;
+        result += (letterCount['y'] - 1) * 6;
+        result += (letterCount['o'] - 1) * 6;
 
-        var result = RunProgram(newProgram);
         Console.WriteLine(result);
     }
 
