@@ -4,12 +4,13 @@ public class Solution : ISolution
 {
 	public void Puzzle1(string[] input)
 	{
-        var curr = 'r';
         var result = 0;
-        for (var i = 0; i < input[0].Length; i++)
+        var curr = 0;
+        foreach (var c in input[0])
         {
-            result += curr == input[0][i] ? 6 : (6 + (ToInt(input[0][i]) - ToInt(curr))) % 6;
-            curr = input[0][i];
+            var next = ToInt(c);
+            result += curr == next ? 6 : (6 + (next - curr)) % 6;
+            curr = next;
         }
         Console.WriteLine(result);
     }
