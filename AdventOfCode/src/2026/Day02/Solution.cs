@@ -4,7 +4,13 @@ public class Solution : ISolution
 {
 	public void Puzzle1(string[] input)
 	{
-        var result = RunProgram(input[0].ToCharArray());
+        var curr = 'r';
+        var result = 0;
+        for (var i = 0; i < input[0].Length; i++)
+        {
+            result += curr == input[0][i] ? 6 : (6 + (ToInt(input[0][i]) - ToInt(curr))) % 6;
+            curr = input[0][i];
+        }
         Console.WriteLine(result);
     }
 
@@ -29,18 +35,6 @@ public class Solution : ISolution
         Console.WriteLine(result);
     }
 
-    private static int RunProgram(char[] program)
-    {
-        var curr = 'r';
-        var result = 0;
-        for (var i = 0; i < program.Length; i++)
-        {
-            result += curr == program[i] ? 6 : (6 + (ToInt(program[i]) - ToInt(curr))) % 6;
-            curr = program[i];
-        }
-        return result;
-    }
-
     private static int ToInt(char c)
     {
         return c switch
@@ -51,20 +45,6 @@ public class Solution : ISolution
             'g' => 3,
             'b' => 4,
             'v' => 5,
-            _ => throw new NotImplementedException(),
-        };
-    }
-
-    private static char ToChar(int i)
-    {
-        return i switch
-        {
-            0 => 'r',
-            1 => 'o',
-            2 => 'y',
-            3 => 'g',
-            4 => 'b',
-            5 => 'v',
             _ => throw new NotImplementedException(),
         };
     }
