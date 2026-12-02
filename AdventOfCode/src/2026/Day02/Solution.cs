@@ -10,27 +10,21 @@ public class Solution : ISolution
 
 	public void Puzzle2(string[] input)
 	{
-		var letterCount = new Dictionary<int, int>
-        {
-            { 'r', 0 },
-            { 'o', 0 },
-            { 'y', 0 },
-            { 'g', 0 },
-            { 'b', 0 },
-            { 'v', 0 }
-        };
-		foreach (var c in input[0])
-		{
-			letterCount[c]++;
-		}
+        var letterCount = new int[6];
+		foreach (var c in input[0]) letterCount[ToInt(c)]++;
 
-        var result = 25;
-        result += letterCount['r'] * 6;
-        result += (letterCount['v'] - 1) * 6;
-        result += (letterCount['b'] - 1) * 6;
-        result += (letterCount['g'] - 1) * 6;
-        result += (letterCount['y'] - 1) * 6;
-        result += (letterCount['o'] - 1) * 6;
+        var result = letterCount[0] * 6;
+        for (var i = 5; i > 0; i--)
+        {
+            var travel = 5;
+            while (letterCount[i] == 0 && i > 0)
+            {
+                i--;
+                travel--;
+            }
+            if (i <= 0) break;
+            result += ((letterCount[i] - 1) * 6) + travel;
+        }
 
         Console.WriteLine(result);
     }
