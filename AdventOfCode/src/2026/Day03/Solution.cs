@@ -4,17 +4,15 @@ public class Solution : ISolution
 {
 	public void Puzzle1(string[] input)
 	{
-		var treeMap = GetCoords(input);
-		var size = input.Length;
+		var map = GetTrees(input);
+		var gridWidth = input.Length;
 		var count = 0;
 
-		foreach (var (x, y) in treeMap)
+		foreach (var (x, y) in map)
 		{
-			for (var i = 1; x + i < size; i++)
+			for (var i = 1; x + i < gridWidth; i++)
 			{
-				if (treeMap.Contains((x + i, y)) 
-					&& treeMap.Contains((x, y + i)) 
-					&& treeMap.Contains((x + i, y + i)))
+				if (map.Contains((x + i, y)) && map.Contains((x, y + i)) && map.Contains((x + i, y + i)))
 				{
                     count++;
                 }
@@ -26,19 +24,17 @@ public class Solution : ISolution
 
 	public void Puzzle2(string[] input)
 	{
-        var treeMap = GetCoords(input);
-        var size = input.Length;
+        var map = GetTrees(input);
+        var gridWidth = input.Length;
         var count = 0;
 
-        foreach (var (x, y) in treeMap)
+        foreach (var (x, y) in map)
         {
-            for (var i = 1; x + i < size; i++)
+            for (var i = 1; x + i < gridWidth; i++)
             {
 				for (var rot = i * -1; rot <= i - 1; rot++)
 				{
-                    if (treeMap.Contains((x + i, y + rot)) 
-						&& treeMap.Contains((x - rot, y + i)) 
-						&& treeMap.Contains((x + i - rot, y + i + rot)))
+                    if (map.Contains((x + i, y + rot)) && map.Contains((x - rot, y + i)) && map.Contains((x + i - rot, y + i + rot)))
 					{
                         count++;
                     }
@@ -49,7 +45,7 @@ public class Solution : ISolution
         Console.WriteLine(count);
     }
 
-	private static HashSet<(int x, int y)> GetCoords(string[] input)
+	private static HashSet<(int x, int y)> GetTrees(string[] input)
 	{
         var retval = new HashSet<(int x, int y)>();
 
